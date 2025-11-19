@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Certificate Services</title>
+    <link rel="stylesheet" href="UserHomePage.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <h1>Barangay Online Certificate Services</h1>
+        <p>Your convenient way to request and track barangay documents.</p>
+    </header>
+
+    <main class="container">
+        <section class="action-card primary-action">
+            <h2>📝 Start a New Application</h2>
+            <p>Select the type of certificate you need and fill out the required information.</p>
+            <a href="UserApplication.html" class="btn btn-primary">Start Application</a>
+        </section>
+
+        <section class="action-card secondary-action">
+            <h2>🔍 Track Your Application</h2>
+            <p>Check the current status of your pending or processed certificate using your Reference Number.</p>
+            
+            <form id="tracking-form" class="tracking-form">
+                <input type="text" id="reference-number" placeholder="Enter Reference Number" required>
+                <button type="submit" class="btn btn-secondary">Track Status</button>
+            </form>
+            
+            <div id="status-display" class="status-message"></div>
+        </section>
+        
+        <div id="data-privacy-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>Data Privacy Act (DPA) Notice</h3>
+                <p>By using this service and submitting your information, you consent to the collection, processing, and storage of your personal data solely for the purpose of processing your barangay certificate application, in compliance with the Data Privacy Act of 2012.</p>
+                <p>We ensure that your data is handled with strict confidentiality and security.</p>
+                <button id="accept-dpa-btn" class="btn btn-primary">I Understand and Accept</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="UserHomePage.js"></script>
+</body>
+</html>
