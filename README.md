@@ -1,23 +1,24 @@
-# BarangayDocumentSystem
+A desktop application built with Kotlin and Jetpack Compose Desktop that streamlines the process of requesting barangay documents like Certificates of Residency, Indigency, and Clearance.
 
-This project uses [Gradle](https://gradle.org/).
-To build and run the application, use the *Gradle* tool window by clicking the Gradle icon in the right-hand toolbar,
-or run it directly from the terminal:
+📋 Project Overview
+This system addresses the common problem in barangays where residents need to make multiple visits to request documents due to unavailability of barangay officials. The application provides an organized digital solution for scheduling appointments and tracking document requests.
 
-* Run `./gradlew run` to build and run the application.
-* Run `./gradlew build` to only build the application.
-* Run `./gradlew check` to run all checks, including tests.
-* Run `./gradlew clean` to clean all build outputs.
+👥 User Management - Separate interfaces for residents and barangay administrators
 
-Note the usage of the Gradle Wrapper (`./gradlew`).
-This is the suggested way to use Gradle in production projects.
+📄 Document Request System - Digital forms for barangay clearance, certificate of indigency, and residency
 
-[Learn more about the Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html).
+📅 Appointment Scheduling - Automated scheduling based on official availability
 
-[Learn more about Gradle tasks](https://docs.gradle.org/current/userguide/command_line_interface.html#common_tasks).
+📊 Request Tracking - Real-time status updates (Pending, Approved, Ready for Pickup, Completed)
 
-This project follows the suggested multi-module setup and consists of the `app` and `utils` subprojects.
-The shared build logic was extracted to a convention plugin located in `buildSrc`.
+💾 Local Database - SQLite database for reliable data storage
 
-This project uses a version catalog (see `gradle/libs.versions.toml`) to declare and version dependencies
-and both a build cache and a configuration cache (see `gradle.properties`).
+🎨 Modern UI - Clean, intuitive interface built with Jetpack Compose Desktop
+
+
+Language: Kotlin
+UI Framework: Jetpack Compose Desktop
+Database: SQLite with Exposed ORM
+Build Tool: Gradle with Kotlin DSL
+Platform: Desktop (Windows, macOS, Linux) 
+
