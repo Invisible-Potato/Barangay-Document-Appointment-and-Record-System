@@ -1,112 +1,342 @@
 :root {
-    --primary-color: #007bff; /* Blue for primary actions */
-    --secondary-color: #6c757d; /* Gray for tracking */
-    --background-color: #f4f7f6;
-    --card-background: #ffffff;
-    --font-family: 'Poppins', sans-serif;
+    /* Colors provided by the user */
+    --light-purple: #e4dcf9;
+    --blue: #2e3093;          /* Primary Card Background & Title Color */
+    --red: #d10e22;           /* Accent/Error Color */
+    --yellow: #fffa25;        /* Highlight/Button Color */
+    --green: #0a6335;         /* Success Color */
+    --dark-gray: #545454;     /* Dark text on light backgrounds */
+    --gray: #a0a0a0;          /* Placeholder/Border Color */
+
+    /* Font Families */
+    --font-title: 'Poppins', sans-serif;   /* for headings */
+    --font-context: 'Poppins', sans-serif; /* for body/context */
+
+    /* Letter Spacing */
+    --letter-spacing-title: -0.5px;      /* tighter headings */
+    --letter-spacing-context: -0.25px;   /* slightly tighter body text */
+    --letter-spacing-btn: -0.3px;        /* slightly tighter button text */
+}
+
+/* --- Splash Screen Styles --- */
+
+/* The container that covers the whole screen */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    /* 1. LOWER THE OPACITY */
+    /* I changed 0.95 to 0.4 so the background shows through */
+    background-color: rgba(228, 220, 249, 0.4); 
+
+    /* 2. ADD THE BLUR EFFECT */
+    /* This blurs whatever is behind this element */
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(15px); /* Required for Safari/Mac users */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; 
+    transition: opacity 0.5s ease-out; 
+}
+
+/* The logo image itself */
+.splash-logo {
+    width: 800px; /* Adjust base size as needed */
+    /* Initial state before animation starts */
+    opacity: 0;
+    transform: scale(0.5);
+    
+    /* Apply the animation defined below */
+    /* Total duration: 2.5s. Using a bouncy ease for the "pop" effect */
+    animation: logoIntroSequence 2.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+
+/* --- The Animation Timeline --- */
+/* This defines what happens during the 2.5 seconds */
+@keyframes logoIntroSequence {
+    /* 0% to 20%: The quick "Pop In" */
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    20% {
+        opacity: 1;
+        transform: scale(1); /* Full size */
+    }
+    
+    /* 20% to 85%: The 2-second "Hold" */
+    /* Nothing changes here, keeping it visible */
+    85% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    
+    /* 85% to 100%: The quick "Fade Out" */
+    100% {
+        opacity: 0;
+        transform: scale(1.1); /* Slight zoom out while fading looks nice */
+    }
+}
+
+/* Class added by JS to hide the container at the end */
+.splash-screen.fade-out-container {
+    opacity: 0;
+    pointer-events: none; /* Allows clicks to pass through immediately */
 }
 
 body {
-    font-family: var(--font-family);
-    background-color: var(--background-color);
+    font-family: var(--font-context);
+    background-color: var(--light-purple);
     margin: 0;
     padding: 0;
     line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--dark-gray); /* Default text color */
+    letter-spacing: var(--letter-spacing-context);
 }
 
+/* --- Header Section --- */
 .header {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 40px 20px;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: none;
 }
 
-.header h1 {
-    margin-bottom: 5px;
-    font-weight: 600;
+.main-content-wrapper {
+    background-color: var(--light-purple);
+    padding: 30px 0;
+    width: 100%;
 }
 
+.request-header {
+    max-width: 1150px;
+    display: flex;
+    justify-content: space-between; /* text on left, logo on right */
+    align-items: center;             /* vertically align text and logo */
+    padding: 20px 0px;
+    gap: 370px;
+}
+
+.request-header h1 {
+    color: var(--blue);
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 2.5em;
+    letter-spacing: var(--letter-spacing-title);
+    margin: 10px 0;
+    padding-left: 40px;
+    padding-bottom: 100px;
+}
+
+.logo-container {
+    width: 290px;    /* adjust size freely */
+    height: 190px;   /* adjust size freely */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-placeholder {
+    width: 100%;
+    height: 100%;
+    background-image: url('../media/Brgylogo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+
+
+/* --- Layout Container --- */
 .container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
+    max-width: 1300px;
+    margin: 20px auto;
     display: flex;
     gap: 30px;
+    align-items: stretch;
+    
 }
 
+/* --- Card Styles --- */
 .action-card {
     flex: 1;
-    background-color: var(--card-background);
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    border-top: 5px solid var(--primary-color);
-}
-
-.secondary-action {
-    border-top-color: var(--secondary-color);
+    padding: 40px;
+    border-radius: 23px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    
+    display: flex;
+    flex-direction: column;
 }
 
 .action-card h2 {
-    color: #333;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.8em;
     margin-top: 0;
+    letter-spacing: var(--letter-spacing-title);
+    padding-bottom: 20px;
+    
 }
 
-/* Buttons and Inputs */
+/* Base <p> styling for font/size/spacing */
+.action-card p {
+    font-family: var(--font-context);
+    font-size: 1.3em; /* adjust text size */
+    letter-spacing: var(--letter-spacing-context);
+    line-height: 1.2;
+    margin: 0.5em 0; /* optional spacing */
+}
+
+/* Primary card (light) - blue text */
+.primary-action p {
+    color: var(--blue);
+    padding-top: 27px;
+    margin-right: 20px;
+}
+
+/* Secondary card (dark) - white text */
+.secondary-action p {
+    color: #ffffff;
+}
+
+
+/* Style for "Start a New Application" (Light Card) */
+.primary-action {
+    background-color: #ffffff;
+    color: var(--blue);
+}
+
+.primary-action h2 {
+    color: var(--blue);
+}
+
+/* Style for "Track Your Application" (Dark Blue Card) */
+.secondary-action {
+    background-color: var(--blue);
+    color: #ffffff; /* White text on blue background */
+}
+
+.secondary-action h2 {
+    color: #ffffff;
+}
+
+/* --- Button and Form Styles --- */
 .btn {
-    display: inline-block;
-    padding: 10px 20px;
-    margin-top: 15px;
-    border-radius: 5px;
+    display: block;
+    width: 100%;
+    padding: 15px 0px;
+    margin-top: 35  px;
+    border-radius: 20px;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 1.1em;
     transition: background-color 0.3s;
     cursor: pointer;
     border: none;
+    text-align: center;
+    font-family: var(--font-context);
+    letter-spacing: var(--letter-spacing-btn);
 }
 
-.btn-primary {
-    background-color: var(--primary-color);
-    color: white;
+/* Targets the button specifically inside the first card */
+.primary-action .btn {
+    margin-top: auto; /* This pushes the button to the bottom */
+    width: auto;      /* Optional: Matches image (button isn't full width) */
+    align-self: flex-start; /* Optional: Aligns button to left like image */
+    padding-left: 30px; /* Adjust padding to match the pill shape */
+    padding-right: 30px;
 }
 
-.btn-secondary {
-    background-color: var(--secondary-color);
-    color: white;
+.btn-primary, .btn-secondary {
+    background-color: var(--yellow);
+    color: var(--dark-gray);
 }
 
-.btn-primary:hover {
-    background-color: #0056b3;
+.btn-primary:hover, .btn-secondary:hover {
+    background-color: #fce81d;
 }
 
-.btn-secondary:hover {
-    background-color: #5a6268;
-}
-
-/* Tracking Form Specifics */
+/* Update this existing class */
 .tracking-form {
     display: flex;
-    gap: 10px;
-    margin-top: 15px;
+    gap: 0; /* Remove gap so they touch (or keep small like 10px if you prefer space) */
+    margin-top: 40px; /* Pushes form to the bottom */
+    width: 100%;      /* Ensure form takes full width of card */
+    background-color: #ffffff; /* Make the container white to match the input look */
+    border-radius: 20px; /* Creates the big pill shape for the whole container */
+    padding: 0px; /* Creates a small gap between the edge and the button */
 }
 
+/* Update this existing ID */
 #reference-number {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    flex-grow: 1;
+    padding: 20px 20px; /* Match height of button */
+    border: none;       /* Remove border to look seamless */
+    border-radius: 20px 0 0 20px; /* Round left side only (if touching) or just inherit */
+    flex-grow: 1;       /* Takes up all remaining space */
+    background-color: transparent; /* Transparent so it blends with form container */
+    color: var(--dark-gray);
+    font-family: var(--font-context);
+    letter-spacing: var(--letter-spacing-context);
+    outline: none; /* Removes the blue highlight on click */
 }
+
+/* ADD THIS NEW BLOCK */
+.tracking-form .btn {
+    width: auto;      /* Let button size itself based on text */
+    margin-top: 0;    /* Remove the margin meant for the other button */
+    border-radius: 20px; /* Fully rounded pill shape */
+    padding: 12px 30px;  /* Horizontal padding */
+    font-size: 1.1rem;     /* Adjust font size if needed */
+    height: 100%;        /* Match container height */
+}
+
 
 .status-message {
     margin-top: 15px;
     padding: 10px;
     border-radius: 5px;
     text-align: center;
-    min-height: 20px; /* Reserve space */
+    min-height: 20px;
+    color: var(--dark-gray);
+    font-family: var(--font-context);
+    letter-spacing: var(--letter-spacing-context);
 }
 
-/* Modal Styling for Data Privacy */
+/* Conditional Colors for Status Messages */
+.status-message[style*='d4edda'], .status-message[style*='c3e6cb'] {
+    background-color: #d4edda;
+    color: var(--green);
+}
+
+.status-message[style*='fff3cd'] {
+    background-color: #fff3cd;
+    color: var(--dark-gray);
+}
+
+.status-message[style*='f8d7da'] {
+    background-color: #f8d7da;
+    color: var(--red);
+}
+
+/* Add this to the bottom of UserHomePage.css */
+
+/* When the status box has no text, remove it from the layout entirely */
+.status-message:empty {
+    display: none;
+    padding: 0;
+    margin: 0;
+    height: 0;
+}
+
+
+/* --- Modal Styling --- */
 .modal {
     position: fixed;
     z-index: 1000;
@@ -114,27 +344,94 @@ body {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent dark background */
     display: flex;
     justify-content: center;
     align-items: center;
-    display: none; /* Hidden by default */
+    /* The JS will handle showing/hiding this */
 }
 
 .modal-content {
-    background-color: white;
-    padding: 30px;
-    border-radius: 8px;
+    /* --- OLD BACKGROUND --- */
+    /* background-color: #ffffff;  <-- REMOVE THIS LINE */
+
+    /* --- NEW BACKGROUND IMAGE SETUP --- */
+    /* 1. The Image Source & Overlay */
+    /* We use a linear-gradient to create a semi-transparent white overlay
+       on top of your image so the text remains readable.
+       Change 0.90 to lower numbers (e.g., 0.70) to make the image clearer,
+       or higher numbers to make the text clearer. */
+    background-image: url('../media/Privact.png'); /* <-- IMPORTANT: Put your image path here */
+
+    /* 2. Image Sizing and Position */
+    background-size: cover;    /* Ensures image covers the whole area without stretching */
+    background-position: center; /* Centers the image within the modal */
+    background-repeat: no-repeat;
+
+    /* --- RETAINED SETTINGS (Keep all of these) --- */
+    padding: 40px;
+    border-radius: 23px; /* Your fixed radius remains here */
     width: 90%;
-    max-width: 500px;
+    max-width: 600px;
     position: relative;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
+/* Title Styling */
+.modal-content h3 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1.8em;
+    color: var(--blue); /* Use your theme's blue color */
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: var(--letter-spacing-title);
+}
+
+/* Body Text Styling */
+.modal-content p {
+    font-family: var(--font-context);
+    font-size: 1.1em;
+    color: var(--dark-gray);
+    line-height: 1.6;
+    margin-bottom: 15px;
+    letter-spacing: var(--letter-spacing-context);
+}
+
+/* Close Button (X) Styling */
 .close-btn {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: var(--dark-gray); /* Use your theme's red color */
+    font-size: 32px;
     font-weight: bold;
     cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: gray; /* Darker red on hover */
+}
+
+/* Button Styling */
+#accept-dpa-btn {
+    display: block;
+    width: 100%;
+    padding: 15px 0;
+    margin-top: 30px;
+    border-radius: 20px;
+    border: none;
+    background-color: var(--blue); /* Use your theme's yellow */
+    color: white; /* Dark text on yellow button */
+    font-family: var(--font-context);
+    font-weight: 700;
+    font-size: 1.1em;
+    letter-spacing: var(--letter-spacing-btn);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#accept-dpa-btn:hover {
+    background-color: #1d128f; /* Slightly darker yellow on hover */
 }
