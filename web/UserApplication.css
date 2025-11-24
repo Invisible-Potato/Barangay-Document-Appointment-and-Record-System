@@ -268,8 +268,12 @@ input.error, select.error {
 }
 
 /* --- BUTTONS --- */
+/* --- BUTTONS --- */
 .navigation-buttons {
     display: flex;
+    /* This pushes the first item to the start (left) and the last item to the end (right) */
+    justify-content: space-between; 
+    align-items: center; /* Ensures they are vertically aligned */
     margin-top: 30px;
     gap: 15px;
 }
@@ -294,8 +298,8 @@ input.error, select.error {
 }
 
 .btn-secondary {
-    background-color: #BDBDBD;
-    color: white;
+    background-color: transparent;
+    color: var(--text-color);
 }
 
 .btn-success {
