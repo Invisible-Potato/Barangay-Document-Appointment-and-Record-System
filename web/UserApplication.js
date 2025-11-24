@@ -175,26 +175,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================
-    // 6. EXIT WARNING LOGIC (The Failsafe)
+    // 6. EXIT WARNING LOGIC
     // ==========================================
     
-    // The Interceptor Function (Called by HTML buttons)
+    // NEW: A flag to tell the browser "This specific exit is okay"
+    let isIntentionalExit = false; 
+
     window.attemptLeave = function(destination) {
         const refText = document.getElementById('generated-ref-number').innerText;
         const isSuccessVisible = !document.getElementById('success-step').classList.contains('hidden');
 
-        // Only warn if we are ON the success screen AND have a valid ref number
         if (refText && refText !== 'LOADING...' && isSuccessVisible) {
             pendingDestination = destination;
             if(modalRefDisplay) modalRefDisplay.innerText = refText;
             if(exitModal) exitModal.style.display = 'flex';
         } else {
-            // Otherwise, go immediately
             executeNavigation(destination);
         }
     }
 
     function executeNavigation(dest) {
+        // 1. Set the flag to TRUE before navigating
+        isIntentionalExit = true;
+
         if (dest === 'reload') {
             location.reload();
         } else if (dest) {
@@ -216,24 +219,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.copyRefFromModal = function() {
         if(modalRefDisplay) {
-            const text = modalRefDisplay.innerText;
-            navigator.clipboard.writeText(text)
+            navigator.clipboard.writeText(modalRefDisplay.innerText)
                 .then(() => alert("Copied to clipboard!"))
-                .catch(err => console.error('Copy failed', err));
+                .catch(console.error);
         }
     }
 
-    // Browser Reload/Close Protection
+    // BROWSER RELOAD/CLOSE PROTECTION
     window.addEventListener('beforeunload', function (e) {
         const refText = document.getElementById('generated-ref-number').innerText;
         const isSuccessVisible = !document.getElementById('success-step').classList.contains('hidden');
 
-        if (refText && refText !== 'LOADING...' && isSuccessVisible) {
+        // NEW CHECK: "&& !isIntentionalExit"
+        // Only show the browser popup if the user hit 'X' or 'F5'
+        // Do NOT show it if they clicked our "Yes" button
+        if (refText && refText !== 'LOADING...' && isSuccessVisible && !isIntentionalExit) {
             e.preventDefault();
             e.returnValue = '';
         }
     });
-
 
     // ==========================================
     // 7. INITIAL SETUP

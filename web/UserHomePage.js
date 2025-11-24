@@ -14,49 +14,61 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusDisplay = document.getElementById('status-display');
 
     // ==========================================
-    // 2. SPLASH SCREEN & PRIVACY LOGIC (The Fix)
+    // 2. SPLASH SCREEN & PRIVACY LOGIC (Robust Fix)
     // ==========================================
     
-    // Check Memory
-    const hasVisitedSession = sessionStorage.getItem('hasVisitedHome'); // Clears when browser closes
-    const hasAcceptedDPA = localStorage.getItem('dpaAccepted');       // Saves forever
+    const hasVisitedSession = sessionStorage.getItem('hasVisitedHome'); 
+    const hasAcceptedDPA = localStorage.getItem('dpaAccepted');       
 
-    // A. SPLASH SCREEN LOGIC
-    // Only show if user has NOT visited in this session
+    // --- HELPER: Show Modal Logic ---
+    function tryShowModal() {
+        // Only show if user has NOT accepted DPA yet
+        if (!hasAcceptedDPA && modal) {
+            modal.style.display = 'flex';
+        }
+    }
+
+    // --- SCENARIO A: First Visit in Session (Show Splash) ---
     if (!hasVisitedSession) {
         if (splashScreen && splashLogo) {
-            // 1. Make it visible (since we hid it in HTML)
+            // 1. Force Visible
             splashScreen.style.display = 'flex'; 
             
-            // 2. Play animation logic
+            // 2. Handle Animation End
             splashLogo.addEventListener('animationend', () => {
                 splashScreen.classList.add('fade-out-container');
                 setTimeout(() => {
-                    splashScreen.remove(); // Remove from DOM
-                    
-                    // 3. Trigger Modal AFTER splash is done (if needed)
-                    checkAndShowModal();
+                    splashScreen.remove();
+                    tryShowModal(); // Show modal AFTER animation
                 }, 500);
             });
+
+            // 3. Fallback Safety (In case animation event fails to fire)
+            // This is crucial! Sometimes animationend is missed by the browser if tab is backgrounded.
+            setTimeout(() => {
+                if (document.body.contains(splashScreen)) {
+                    splashScreen.classList.add('fade-out-container');
+                    setTimeout(() => {
+                        splashScreen.remove();
+                        tryShowModal();
+                    }, 500);
+                }
+            }, 3000); // 2.5s animation + 0.5s buffer
             
-            // Mark session as visited immediately so next reload/home press is silent
             sessionStorage.setItem('hasVisitedHome', 'true');
+        } else {
+            // If splash elements are missing for some reason, just show modal
+            tryShowModal();
         }
-    } else {
-        // User has visited: Ensure splash is gone and check modal immediately
+    } 
+    // --- SCENARIO B: Returning User (No Splash) ---
+    else {
         if (splashScreen) splashScreen.remove(); 
-        checkAndShowModal();
+        // Immediate check without waiting
+        tryShowModal();
     }
 
-    // B. MODAL HELPER FUNCTION
-    function checkAndShowModal() {
-        // Only show if user has NOT accepted DPA yet
-        if (!hasAcceptedDPA && modal) {
-            modal.style.display = 'flex'; // Turn it on
-        }
-    }
-
-    // C. MODAL BUTTONS
+    // --- Modal Button Logic ---
     if (acceptBtn) {
         acceptBtn.onclick = () => {
             localStorage.setItem('dpaAccepted', 'true');
@@ -77,28 +89,24 @@ document.addEventListener('DOMContentLoaded', () => {
         trackingForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
-            // Basic validation
             if (!referenceInput.value) return;
 
             const refNo = referenceInput.value.trim().toUpperCase();
             
-            // Reset status display UI
             statusDisplay.innerHTML = 'Checking status...';
-            statusDisplay.style.backgroundColor = '#fff3cd'; // Yellowish
+            statusDisplay.style.backgroundColor = '#fff3cd'; 
             statusDisplay.style.display = 'block'; 
             statusDisplay.style.color = '#333';
 
-            // --- KTOR BACKEND CONNECTION ---
-            // Replace with your actual IP if testing on phone, e.g., http://192.168.1.5:8080/api...
+            // Ensure this points to your actual running backend
             const trackEndpoint = `http://localhost:8080/api/track/${refNo}`; 
 
             try {
                 const response = await fetch(trackEndpoint);
                 
-                // Handle 404 (Not Found) specifically
                 if (response.status === 404) {
                     statusDisplay.innerHTML = `❌ Reference number <strong>${refNo}</strong> not found.`;
-                    statusDisplay.style.backgroundColor = '#f8d7da'; // Red
+                    statusDisplay.style.backgroundColor = '#f8d7da'; 
                     statusDisplay.style.color = '#721c24';
                     return;
                 }
@@ -108,21 +116,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await response.json();
-                
-                // Logic to display different messages based on status
                 const status = data.status || 'Pending'; 
                 let statusText = `✅ Status for <strong>${refNo}</strong>: <br><h3>${status}</h3>`;
-                let bgColor = '#d4edda'; // Green
+                let bgColor = '#d4edda'; 
 
                 if (status === 'Ready for Pickup') {
                     statusText += `<p>Your certificate is ready at the Barangay Hall!</p>`;
                     bgColor = '#c3e6cb';
                 } else if (status === 'Pending' || status === 'Processing') {
                      statusText += `<p>Your application is currently being reviewed.</p>`;
-                     bgColor = '#fff3cd'; // Yellow
+                     bgColor = '#fff3cd'; 
                 } else if (status === 'Rejected') {
                     statusText += `<p>Please contact the barangay for details.</p>`;
-                    bgColor = '#f8d7da'; // Red
+                    bgColor = '#f8d7da'; 
                 }
 
                 statusDisplay.innerHTML = statusText;
@@ -131,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (error) {
                 console.error('Tracking Error:', error);
                 statusDisplay.innerHTML = '⚠️ System Error. Is the server running?';
-                statusDisplay.style.backgroundColor = '#e2e3e5'; // Grey
+                statusDisplay.style.backgroundColor = '#e2e3e5'; 
             }
         });
     }
