@@ -10,11 +10,11 @@
 </head>
 <body>
 
-   <header class="header">
-    <button class="home-btn" onclick="window.location.href='UserHomePage.html'">
-        <i class="fas fa-chevron-left"></i> Home
-    </button>
-</header>
+    <header class="header">
+        <button class="home-btn" onclick="attemptLeave('UserHomePage.html')">
+            <i class="fas fa-chevron-left"></i> Home
+        </button>
+    </header>
 
     <div class="container">
         
@@ -59,7 +59,6 @@
                                     <option value="business">Barangay Certificate for Business</option>
                                     <option value="jobseeker">First-Time Jobseeker</option>
                                     <option value="good_moral">Good Moral Character</option>
-                                    
                                 </select>
                                 <i class="fas fa-chevron-down select-icon"></i>
                             </div>
@@ -120,11 +119,11 @@
                             <label for="nationality">Nationality *</label>
                             <input type="text" id="nationality" name="nationality" placeholder="e.g., Filipino" required>
                         </div>
+                        
                         <div class="form-group">
-                        <div class="navigation-buttons right-align">
-                        <button type="button" class="btn btn-primary" onclick="nextStep(1)">Next: Contact Details</button>
-                           </div>
-                        </div>                        
+                            <label>&nbsp;</label> 
+                            <button type="button" class="btn btn-primary" onclick="nextStep(1)" style="align-self: flex-end;">Next: Contact Details</button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -181,7 +180,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="form-group-row">
                         <div class="form-group">
                             <label for="purpose">Purpose *</label>
@@ -202,13 +201,71 @@
                         </div>
                     </div>
 
+                    <div class="form-group-row">
+                        <div class="form-group full-width">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="terms_condition" name="terms_condition" required>
+                                <span class="checkbox-label">
+                                    I agree to the <a href="#" class="terms-link">terms and conditions</a> and confirm that all information provided is accurate and complete.
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
                     <div class="navigation-buttons">
                         <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Previous</button>
-                        <button type="button" class="btn btn-success" onclick="submitApplication()">Submit Application</button>
+                        <button type="button" id="submit-btn" class="btn btn-success" onclick="submitApplication()" disabled>Submit Application</button>
                     </div>
                 </div>
             </section>
+
+            <section id="success-step" class="form-step hidden">
+                <div class="card success-card">
+                    <div class="success-header">
+                        <div class="success-text">
+                            <h2 class="success-title">Application Submitted!</h2>
+                            <p>Your appointment has been submitted<br>and is being processed.</p>
+                        </div>
+                        <img src="../media/Brgylogo.png" alt="Logo" class="success-logo">
+                    </div>
+
+                    <div class="ref-container">
+                        <h3>Reference Number:</h3>
+                        <div class="ref-box">
+                            <span id="generated-ref-number">LOADING...</span>
+                        </div>
+                        <p class="small-note">Please save this reference number for<br>tracking your appointment.</p>
+                    </div>
+
+                    <div class="navigation-buttons centered-buttons">
+                        <button type="button" class="btn btn-grey" onclick="attemptLeave('reload')">Submit Another</button>
+                        
+                        <button type="button" class="btn btn-dark-blue" onclick="attemptLeave('UserHomePage.html')">Track Status</button>
+                    </div>
+                </div>
+            </section>
+
         </form>
+    </div>
+
+    <div id="exit-warning-modal" class="modal" style="display: none; z-index: 10000;">
+        <div class="card warning-card">
+            <div class="warning-icon-container">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>Wait! Did you copy it?</h3>
+            <p>Once you leave this page, you cannot view this Reference Number again.</p>
+            
+            <div class="copy-helper" onclick="copyRefFromModal()">
+                <span id="modal-ref-display">BCA-------</span>
+                <i class="fas fa-copy"></i>
+            </div>
+
+            <div class="navigation-buttons centered-buttons" style="margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="closeWarningModal()">Go Back</button>
+                <button id="confirm-exit-btn" class="btn btn-primary" style="background-color: #d10e22;">Yes, Leave Page</button>
+            </div>
+        </div>
     </div>
 
     <script src="UserApplication.js"></script>
