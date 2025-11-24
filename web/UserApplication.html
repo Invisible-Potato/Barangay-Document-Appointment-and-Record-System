@@ -5,22 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barangay Certificate Application</title>
     <link rel="stylesheet" href="UserApplication.css"> 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
-    <header class="header">
-        <h1>Barangay Certificate Application</h1>
-        <p>Complete the form below to request your barangay certificate.</p>
-    </header>
+   <header class="header">
+    <button class="home-btn" onclick="window.location.href='UserHomePage.html'">
+        <i class="fas fa-chevron-left"></i> Home
+    </button>
+</header>
 
     <div class="container">
-        <div class="progress-bar-section">
-            <div id="progress-bar" class="progress-bar" style="width: 33%;"></div>
+        
+        <div class="stepper-wrapper">
+            <div class="stepper-track-container">
+                <div class="stepper-track-base"></div>
+                <div id="progress-bar" class="stepper-track-fill" style="width: 0%;"></div>
+            </div>
+
             <div class="steps-container">
-                <span class="step active" id="step-name-1">1. Personal Info & Type</span>
-                <span class="step" id="step-name-2">2. Contact Details</span>
-                <span class="step" id="step-name-3">3. Booking & Purpose</span>
+                <div id="step-indicator-1" class="step-indicator active">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Personal Info</span>
+                </div>
+
+                <div id="step-indicator-2" class="step-indicator">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Contact Details</span>
+                </div>
+
+                <div id="step-indicator-3" class="step-indicator">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Booking & Purpose</span>
+                </div>
             </div>
         </div>
 
@@ -28,62 +46,72 @@
 
             <section id="step-1" class="form-step current-step">
                 <div class="card">
-                    <h2>Step 1: Personal Information</h2>
+                    <h2 class="section-title">Step 1: Personal Information</h2>
 
                     <div class="form-group-row">
                         <div class="form-group full-width">
-                            <label for="certificate_type">Certificate Type *</label>
-                            <select id="certificate_type" name="certificate_type" required>
-                                <option value="">Select Certificate</option>
-                                <option value="residency">Barangay Certificate of Residency</option>
-                                <option value="indigency">Barangay Certificate of Indigency</option>
-                                <option value="jobseeker">Barangay Certification for First-Time Jobseekers</option>
-                                <option value="good_moral">Barangay Certificate of Good Moral Character/Clearance</option>
-                                <option value="business">Barangay Certificate for Business</option>
-                            </select>
+                            <label for="certificate_type">Document Type *</label>
+                            <div class="input-wrapper">
+                                <select id="certificate_type" name="certificate_type" required>
+                                    <option value="">Select Document</option>
+                                    <option value="residency">Barangay Certificate of Residency</option>
+                                    <option value="indigency">Barangay Certificate of Indigency</option>
+                                    <option value="business">Barangay Certificate for Business</option>
+                                    <option value="jobseeker">First-Time Jobseeker</option>
+                                    <option value="good_moral">Good Moral Character</option>
+                                    
+                                </select>
+                                <i class="fas fa-chevron-down select-icon"></i>
+                            </div>
                         </div>
                     </div>
                     
                     <div class="form-group-row">
                         <div class="form-group">
                             <label for="first_name">First Name *</label>
-                            <input type="text" id="first_name" name="first_name" placeholder="Enter your first name" required>
+                            <input type="text" id="first_name" name="first_name" placeholder="Enter your First Name" required>
                         </div>
                         <div class="form-group">
                             <label for="last_name">Last Name *</label>
-                            <input type="text" id="last_name" name="last_name" placeholder="Enter your last name" required>
+                            <input type="text" id="last_name" name="last_name" placeholder="Enter your Last Name" required>
                         </div>
                     </div>
                     
                     <div class="form-group-row">
                         <div class="form-group">
                             <label for="middle_name">Middle Name</label>
-                            <input type="text" id="middle_name" name="middle_name" placeholder="Enter your middle name">
+                            <input type="text" id="middle_name" name="middle_name" placeholder="Enter your Middle Name">
                         </div>
                         <div class="form-group">
                             <label for="birth_date">Birth Date *</label>
-                            <input type="date" id="birth_date" name="birth_date" required>
+                            <input type="date" id="birth_date" name="birth_date" placeholder="dd/mm/yyyy" required>
                         </div>
                     </div>
 
                     <div class="form-group-row">
                         <div class="form-group">
                             <label for="sex">Sex *</label>
-                            <select id="sex" name="sex" required>
-                                <option value="">Select Sex</option>
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                            </select>
+                            <div class="input-wrapper">
+                                <select id="sex" name="sex" required>
+                                    <option value="">Select Sex</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-icon"></i>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="civil_status">Civil Status *</label>
-                            <select id="civil_status" name="civil_status" required>
-                                <option value="">Select Civil Status</option>
-                                <option value="Single">Single</option>
-                                <option value="Married">Married</option>
-                                <option value="Widowed">Widowed</option>
-                                <option value="Separated">Separated</option>
-                            </select>
+                            <div class="input-wrapper">
+                                <select id="civil_status" name="civil_status" required>
+                                    <option value="">Select Civil Status</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Widowed">Widowed</option>
+                                    <option value="Separated">Separated</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-icon"></i>
+                            </div>
                         </div>
                     </div>
 
@@ -93,18 +121,17 @@
                             <input type="text" id="nationality" name="nationality" placeholder="e.g., Filipino" required>
                         </div>
                         <div class="form-group">
-                            </div>
-                    </div>
-
-                    <div class="navigation-buttons">
+                        <div class="navigation-buttons right-align">
                         <button type="button" class="btn btn-primary" onclick="nextStep(1)">Next: Contact Details</button>
+                           </div>
+                        </div>                        
                     </div>
                 </div>
             </section>
             
             <section id="step-2" class="form-step hidden">
                 <div class="card">
-                    <h2>Step 2: Contact Details</h2>
+                    <h2 class="section-title">Step 2: Contact Details</h2>
 
                     <div class="form-group-row">
                         <div class="form-group">
@@ -133,7 +160,7 @@
 
             <section id="step-3" class="form-step hidden">
                 <div class="card">
-                    <h2>Step 3: Booking & Purpose</h2>
+                    <h2 class="section-title">Step 3: Booking & Purpose</h2>
 
                     <div class="form-group-row">
                         <div class="form-group">
@@ -142,53 +169,45 @@
                         </div>
                         <div class="form-group">
                             <label for="preferred_time">Preferred Pickup Time *</label>
-                            <select id="preferred_time" name="preferred_time" required>
-                                <option value="">Select Time Slot</option>
-                                <option value="08:00-09:00">8:00 AM - 9:00 AM</option>
-                                <option value="09:00-10:00">9:00 AM - 10:00 AM</option>
-                                <option value="10:00-11:00">10:00 AM - 11:00 AM</option>
-                                <option value="11:00-12:00">11:00 AM - 12:00 PM</option>
-                                <option value="13:00-14:00">1:00 PM - 2:00 PM</option>
-                                <option value="14:00-15:00">2:00 PM - 3:00 PM</option>
-                                <option value="15:00-16:00">3:00 PM - 4:00 PM</option>
-                            </select>
+                            <div class="input-wrapper">
+                                <select id="preferred_time" name="preferred_time" required>
+                                    <option value="">Select Time Slot</option>
+                                    <option value="08:00-09:00">8:00 AM - 9:00 AM</option>
+                                    <option value="09:00-10:00">9:00 AM - 10:00 AM</option>
+                                    <option value="10:00-11:00">10:00 AM - 11:00 AM</option>
+                                    <option value="13:00-14:00">1:00 PM - 2:00 PM</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-icon"></i>
+                            </div>
                         </div>
                     </div>
                     
                     <div class="form-group-row">
                         <div class="form-group">
                             <label for="purpose">Purpose *</label>
-                            <select id="purpose" name="purpose" required>
-                                <option value="">Select purpose</option>
-                                <option value="Employment">Employment</option>
-                                <option value="Business Permit">Business Permit</option>
-                                <option value="Loan Application">Loan Application</option>
-                                <option value="School Requirement">School Requirement</option>
-                                <option value="Travel">Travel</option>
-                                <option value="Other">Other</option>
-                            </select>
+                            <div class="input-wrapper">
+                                <select id="purpose" name="purpose" required>
+                                    <option value="">Select purpose</option>
+                                    <option value="Employment">Employment</option>
+                                    <option value="Business Permit">Business Permit</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-icon"></i>
+                            </div>
                         </div>
                         
                         <div class="form-group hidden" id="specify-purpose-group">
                             <label for="specify_purpose">Specify Purpose *</label>
-                            <input type="text" id="specify_purpose" name="specify_purpose" placeholder="e.g., SPES, Housing Loan">
-                        </div>
-                    </div>
-
-                    <div class="form-group-row">
-                        <div class="form-group full-width">
-                            <label for="notes_user">Additional Notes (Optional)</label>
-                            <textarea id="notes_user" name="notes_user" rows="2" placeholder="Any specific instructions or additional information for the Secretary..."></textarea>
+                            <input type="text" id="specify_purpose" name="specify_purpose" placeholder="e.g., SPES">
                         </div>
                     </div>
 
                     <div class="navigation-buttons">
                         <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Previous</button>
-                        <button type="submit" class="btn btn-success">Submit Application</button>
+                        <button type="button" class="btn btn-success" onclick="submitApplication()">Submit Application</button>
                     </div>
                 </div>
             </section>
-
         </form>
     </div>
 
