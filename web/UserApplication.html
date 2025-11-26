@@ -268,6 +268,39 @@
         </div>
     </div>
 
+    <div id="terms-modal" class="modal" style="display: none; z-index: 10001;">
+    <div class="modal-content terms-content">
+        <span class="close-btn" onclick="closeTermsModal()">&times;</span>
+        
+        <h3>Terms and Conditions</h3>
+        
+        <div class="terms-scroll-area">
+            <h4>1. Acceptance of Terms</h4>
+            <p>By accessing and using this Online Appointment System, you agree to be bound by these terms. If you do not agree, please do not proceed with the application.</p>
+
+            <h4>2. Data Privacy & Consent</h4>
+            <p>In compliance with the <strong>Data Privacy Act of 2012 (RA 10173)</strong>, you consent to the collection and processing of your personal information. Your data will be used solely for the purpose of processing your Barangay documents and for record-keeping within the Barangay Office.</p>
+
+            <h4>3. Accuracy of Information</h4>
+            <p>You declare that all information provided in this form is true, correct, and complete. Any falsification of documents or information may result in the rejection of your request and possible legal action.</p>
+
+            <h4>4. Appointment Rules</h4>
+            <ul>
+                <li>Please arrive at the Barangay Hall at least <strong>10 minutes</strong> before your scheduled time.</li>
+                <li>Bring a valid Government ID for verification.</li>
+                <li>Present your Reference Number upon arrival.</li>
+            </ul>
+
+            <h4>5. Limitation of Liability</h4>
+            <p>The Barangay is not liable for any delays caused by system downtime, power interruptions, or force majeure events.</p>
+        </div>
+
+        <div class="navigation-buttons centered-buttons" style="margin-top: 20px;">
+            <button type="button" class="btn btn-primary" onclick="acceptTerms()">I Read and Agree</button>
+        </div>
+    </div>
+</div>
+
     <script src="UserApplication.js"></script>
 </body>
 </html>

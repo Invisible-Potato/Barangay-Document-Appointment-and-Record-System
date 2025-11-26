@@ -20,6 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalRefDisplay = document.getElementById('modal-ref-display');
     let pendingDestination = null;
 
+    // Terms Modal Elements (NEW)
+    const termsModal = document.getElementById('terms-modal');
+    const termsLink = document.querySelector('.terms-link');
+
 
     // ==========================================
     // 2. VALIDATION LOGIC
@@ -175,8 +179,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================
-    // 6. EXIT WARNING LOGIC
+    // 6. MODALS & WARNING LOGIC
     // ==========================================
+    
+    // --- A. Terms and Conditions Modal ---
+    if (termsLink) {
+        termsLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            termsModal.style.display = 'flex';
+        });
+    }
+
+    window.closeTermsModal = function() {
+        termsModal.style.display = 'none';
+    }
+
+    window.acceptTerms = function() {
+        termsModal.style.display = 'none';
+        if (termsCheckbox) {
+            termsCheckbox.checked = true;
+            // Manually fire logic to enable submit button
+            toggleSubmitButton();
+            // Also clear error style if it was there
+            const wrapper = termsCheckbox.closest('.checkbox-wrapper');
+            if(wrapper) wrapper.classList.remove('error-border');
+        }
+    }
+
+    // --- B. Exit Warning Logic ---
     
     // NEW: A flag to tell the browser "This specific exit is okay"
     let isIntentionalExit = false; 

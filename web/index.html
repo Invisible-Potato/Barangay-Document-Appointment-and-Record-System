@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Clearance Appointment System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import Poppins Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Top Navigation Bar -->
+<div class="top-bar">
+    <div class="nav-container">
+        <div class="logo-text">
+            <span>barangay admin</span>
+        </div>
+        
+        <!-- The Toggle Switch Navigation -->
+        <div class="toggle-container">
+            <!-- Radio for Home (Checked here because this IS the home page) -->
+            <input type="radio" id="nav-home" name="nav-toggle" checked onclick="window.location.href='index.html'">
+            <label for="nav-home" class="toggle-label">Home</label>
+
+            <!-- Radio for Manage -->
+            <input type="radio" id="nav-manage" name="nav-toggle" onclick="window.location.href='AdminManAppointment.html'">
+            <label for="nav-manage" class="toggle-label">Manage</label>
+
+            <!-- The Sliding Background -->
+            <div class="toggle-slider"></div>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="flex-direction: column;">
+    <header class="request-header" style="flex-direction: column; align-items: center; text-align: center; margin-top: 20px;">
+        <h1>Welcome to Barangay Clearance<br>Appointment System</h1>
+        <p class="subtitle" style="margin-top: 10px;">Streamline your barangay clearance application process</p>
+    </header>
+
+    <!-- Feature Card (Manage Appointment) -->
+    <!-- UPDATED: Removed 'max-width: 500px' and added 'width: 100%' to match the bottom card -->
+    <div class="container" style="justify-content: center; padding-bottom: 0;">
+        <div class="action-card primary-action" style="width: 100%; text-align: center; align-items: center;">
+            <div class="feature-icon" style="font-size: 3rem; margin-bottom: 20px;">⚙️</div>
+            <h2>Manage Appointment</h2>
+            <p style="text-align: center;">View, reschedule, or cancel your existing appointments and download documents.</p>
+            <a href="AdminManAppointment.html" class="btn-yellow" style="margin-top: 20px;">Manage Now</a>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="container" style="margin-top: 40px;">
+        <div class="action-card secondary-action" style="width: 100%;">
+            <h2 style="color: white;">How to Use the System</h2>
+            
+            <div class="steps" style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+                <!-- Step 1 -->
+                <div style="display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+                    <div style="background: var(--yellow); color: var(--blue); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">1</div>
+                    <p style="margin: 0; color: white;"><strong>Track Appointment:</strong> Enter your reference number to check your application status</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div style="display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+                    <div style="background: var(--yellow); color: var(--blue); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">2</div>
+                    <p style="margin: 0; color: white;"><strong>Manage Appointment:</strong> View all your appointments and take actions like rescheduling</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div style="display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+                    <div style="background: var(--yellow); color: var(--blue); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">3</div>
+                    <p style="margin: 0; color: white;"><strong>Get Updates:</strong> Receive real-time updates on your application progress</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 50px; padding-bottom: 20px; color: var(--gray);">
+        <p>Barangay Clearance Appointment System &copy; 2025</p>
+        <p class="contact-info" style="font-size: 0.8rem;">For assistance, please contact: barangay@example.com | (02) 1234-5678</p>
+    </footer>
+</div>
+
+</body>
+</html>

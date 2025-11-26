@@ -330,7 +330,7 @@ input.error, select.error {
     font-size: 34px;
     font-weight: 700;
     margin-bottom: 5px;
-}
+} 
 
 .success-logo {
     width: 180px;
@@ -500,4 +500,50 @@ input.error, select.error {
     
     z-index: 10000; /* Ensures it sits on top of everything */
     backdrop-filter: blur(4px); /* Optional: Blurs the background slightly */
+}
+
+/* --- TERMS MODAL CONTENT (The Fix) --- */
+.terms-content {
+    /* 1. Give it a background so it's not transparent */
+    background-color: #ffffff; 
+    
+    /* 2. Define Size and Position */
+    width: 90%;
+    max-width: 600px;       /* Keeps it from getting too wide on desktop */
+    max-height: 80vh;       /* Limits height to 80% of screen */
+    border-radius: 20px;    /* Rounded corners */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Drop shadow for pop-out effect */
+    
+    /* 3. Internal Layout */
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    position: relative;     /* Needed for the close button */
+}
+
+/* Ensure the scroll area stays inside the white box */
+.terms-scroll-area {
+    overflow-y: auto; 
+    text-align: left;
+    padding-right: 10px; 
+    margin-bottom: 20px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding-top: 10px;
+    flex-grow: 1; /* Fills available space */
+}
+
+/* Close Button Positioning */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #000;
 }

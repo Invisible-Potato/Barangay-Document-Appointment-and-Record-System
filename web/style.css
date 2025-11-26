@@ -1,0 +1,313 @@
+:root {
+    /* --- Color Palette (From AdminManAppointment.css) --- */
+    --light-purple: #e4dcf9;
+    --blue: #2e3093;          /* Primary Brand Color */
+    --red: #d10e22;           /* Danger/Error */
+    --yellow: #fffa25;        /* Highlight/Buttons */
+    --green: #0a6335;         /* Success */
+    --dark-gray: #545454;     /* Text */
+    --gray: #a0a0a0;          /* Borders */
+    --white: #ffffff;
+
+    /* --- Fonts --- */
+    --font-title: 'Poppins', sans-serif;
+    --font-context: 'Poppins', sans-serif;
+
+    /* --- Spacing --- */
+    --letter-spacing-title: -0.5px;
+    --letter-spacing-context: -0.25px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-context);
+    background-color: var(--light-purple);
+    color: var(--dark-gray);
+    line-height: 1.6;
+    letter-spacing: var(--letter-spacing-context);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- TOP NAVIGATION BAR (Matches Admin Page) --- */
+.top-bar {
+    width: 100%;
+    /* Spotify-style Gradient Fade */
+    background: linear-gradient(
+        to bottom,
+         rgb(184, 173, 212) 0%,    /* Solid Purple at top */
+         rgba(228, 220, 249, 0) 100%   /* Transparent at bottom */  
+    );
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 100px; 
+    pointer-events: none; /* Click-through */
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: auto; /* Re-enable buttons */
+}
+
+.logo-text span {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--blue);
+    letter-spacing: var(--letter-spacing-title);
+}
+
+/* --- TOGGLE SWITCH CSS --- */
+.toggle-container {
+    display: flex;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.5); 
+    border-radius: 50px;
+    padding: 5px;
+    width: 300px;
+    height: 50px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.toggle-container input[type="radio"] { display: none; }
+
+.toggle-label {
+    flex: 1;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+    transition: color 0.3s ease;
+    user-select: none;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: calc(50% - 5px);
+    height: calc(100% - 10px);
+    background-color: var(--blue); 
+    border-radius: 40px;
+    z-index: 1;
+    transition: transform 0.3s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Logic for Home Page (Home is Checked) */
+#nav-home:checked ~ .toggle-slider { transform: translateX(0%); }
+#nav-manage:checked ~ .toggle-slider { transform: translateX(100%); }
+
+#nav-home:checked + label,
+#nav-manage:checked + label { color: white; }
+
+
+/* --- PAGE HEADER (Request Document) --- */
+.request-header {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Align to top */
+    padding: 0 20px;
+    margin-top: -40px; /* Pull up slightly into the fade area */
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1; /* Ensure text is clickable */
+}
+
+.request-header h1 {
+    font-family: var(--font-title);
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: var(--letter-spacing-title);
+    margin: 0;
+    padding-top: 20px;
+}
+
+/* Subtitle styling specifically for header p tag */
+.request-header .subtitle {
+    font-size: 1.2rem;
+    color: var(--dark-gray);
+    margin-top: 10px;
+}
+
+.logo-img {
+    width: 120px;
+    height: auto;
+}
+
+/* --- MAIN CARDS CONTAINER --- */
+.container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 0 20px;
+    padding-bottom: 50px;
+    /* ADDED: Essential for responsive layout */
+    flex-wrap: wrap; 
+    justify-content: center;
+}
+
+.action-card {
+    /* CHANGED: Allows growing but sets a sturdy base width */
+    flex: 1 1 350px; 
+    border-radius: 25px;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+    box-shadow: 0 10px 25px rgba(46, 48, 147, 0.1);
+    position: relative;
+}
+
+.action-card h2 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: var(--letter-spacing-title);
+}
+
+.action-card p {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    flex-grow: 1; /* Pushes button to bottom */
+}
+
+/* --- LEFT CARD (Start Application / Manage App) --- */
+.primary-action {
+    background-color: var(--white);
+}
+
+.primary-action h2, 
+.primary-action p {
+    color: var(--blue);
+}
+
+.btn-yellow {
+    background-color: var(--yellow);
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 15px 30px;
+    border-radius: 15px;
+    display: inline-block;
+    font-size: 1rem;
+    letter-spacing: -0.3px;
+    transition: transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-yellow:hover {
+    transform: scale(1.02);
+}
+
+/* --- RIGHT CARD (Track Application / Info Section) --- */
+.secondary-action {
+    background-color: var(--blue);
+}
+
+.secondary-action h2, 
+.secondary-action p {
+    color: var(--white);
+}
+
+/* Tracking Input Wrapper */
+.tracking-form-wrapper {
+    background-color: var(--white);
+    border-radius: 15px;
+    display: flex;
+    overflow: hidden;
+    height: 55px;
+    margin-top: auto; /* Push to bottom */
+}
+
+.tracking-form-wrapper input {
+    flex-grow: 1;
+    border: none;
+    padding: 0 20px;
+    font-family: var(--font-context);
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+    outline: none;
+}
+
+.tracking-form-wrapper input::placeholder {
+    color: var(--gray);
+}
+
+.btn-track {
+    background-color: var(--yellow);
+    color: var(--blue);
+    border: none;
+    font-weight: 700;
+    padding: 0 30px;
+    cursor: pointer;
+    font-family: var(--font-title);
+    height: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-track:hover {
+    background-color: #e6e122;
+}
+
+/* Status Message */
+.status-message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.1); /* Semi-transparent on blue */
+    color: white;
+    font-size: 0.9rem;
+    text-align: center;
+}
+.status-message:empty { display: none; }
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+    .request-header {
+        flex-direction: column-reverse;
+        text-align: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 0;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .action-card {
+        min-height: auto;
+        padding: 30px;
+    }
+    
+    .nav-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

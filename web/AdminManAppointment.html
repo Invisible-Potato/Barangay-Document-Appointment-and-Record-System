@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Appointment - Barangay Appointment System</title>
+    <link rel="stylesheet" href="AdminManAppointment.css">
+    <!-- Import Poppins Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<!-- Top Navigation Bar -->
+<div class="top-bar">
+    <div class="nav-container">
+        <div class="logo">
+            <span>barangay admin</span>
+        </div>
+        
+        <!-- The Radio Button Toggle Switch -->
+        <div class="toggle-container">
+            <!-- Radio for Home -->
+            <input type="radio" id="nav-home" name="nav-toggle" onclick="window.location.href='index.html'">
+            <label for="nav-home" class="toggle-label">Home</label>
+
+            <!-- Radio for Manage (Checked by default on this page) -->
+            <input type="radio" id="nav-manage" name="nav-toggle" checked onclick="window.location.href='AdminManAppointment.html'">
+            <label for="nav-manage" class="toggle-label">Manage</label>
+
+            <!-- The Sliding Background -->
+            <div class="toggle-slider"></div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <h1>Manage Appointments</h1>
+        <p class="subtitle">View, approve, or manage barangay appointment requests</p>
+    </header>
+
+    <!-- Stats Panel -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-title">Pending Appointments</div>
+            <div class="stat-subtitle">0 today</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-title">Confirmed Appointments</div>
+            <div class="stat-subtitle">0 today</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-title">Completed This Month</div>
+            <div class="stat-subtitle">0 this week</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value">3</div>
+            <div class="stat-title">Total Appointments</div>
+            <div class="stat-subtitle">0 this month</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="search-filters">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search by name, reference number, or contact info...">
+            </div>
+            <select class="filter-select" id="status-filter">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+            <select class="filter-select" id="purpose-filter">
+                <option value="all">All Purposes</option>
+                <option value="barangay-clearance">Barangay Clearance</option>
+                <option value="business-permit">Business Permit</option>
+                <option value="residency-certificate">Residency Certificate</option>
+                <option value="id-application">ID Application</option>
+                <option value="school-requirement">School Requirement</option>
+                <option value="loan-application">Loan Application</option>
+            </select>
+        </div>
+
+        <div class="appointments-list">
+            <!-- Appointment Item 1 -->
+            <div class="appointment-item" data-status="pending" data-purpose="loan-application">
+                <div class="appointment-header">
+                    <div>
+                        <div class="appointment-title">Ana Lopez Rodriguez</div>
+                        <div class="appointment-ref">BCA123456083</div>
+                    </div>
+                    <div class="appointment-status status-pending">Pending Review</div>
+                </div>
+
+                <div class="appointment-details">
+                    <div class="detail-section">
+                        <div class="section-title">Appointment Date</div>
+                        <div class="detail-item">
+                            <div class="detail-value">January 14, 2024</div>
+                        </div>
+
+                        <div class="section-title" style="margin-top: 15px;">Time Slot</div>
+                        <div class="detail-item">
+                            <div class="detail-value">11:00 AM - 12:00 PM</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="section-title">Contact Information</div>
+                        <div class="detail-item">
+                            <div class="detail-label">Phone</div>
+                            <div class="detail-value">09555123456</div>
+                        </div>
+
+                        <div class="section-title" style="margin-top: 15px;">Address</div>
+                        <div class="detail-item">
+                            <div class="detail-value">789 Pine St, Barangay West, Pasig City, Metro Manila</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="purpose-section">
+                    <div class="purpose-title">Purpose</div>
+                    <div class="purpose-details">Loan Application</div>
+
+                    <div class="purpose-title" style="margin-top: 15px;">Personal Details</div>
+                    <div class="purpose-details">Female, Single</div>
+
+                    <div class="purpose-title" style="margin-top: 15px;">Email</div>
+                    <div class="purpose-details">ana.rodriguez@email.com</div>
+                </div>
+
+                <div class="appointment-actions">
+                    <button class="action-btn approve-btn">Approve</button>
+                    <button class="action-btn reject-btn">Reject</button>
+                    <button class="action-btn reschedule-btn">Reschedule</button>
+                    <button class="action-btn delete-btn">Delete</button>
+                </div>
+            </div>
+
+            <!-- Appointment Item 2 -->
+            <div class="appointment-item" data-status="approved" data-purpose="business-permit">
+                <div class="appointment-header">
+                    <div>
+                        <div class="appointment-title">Maria Santos</div>
+                        <div class="appointment-ref">BPA20251124012</div>
+                    </div>
+                    <div class="appointment-status status-approved">Approved</div>
+                </div>
+
+                <div class="appointment-details">
+                    <div class="detail-section">
+                        <div class="section-title">Appointment Date</div>
+                        <div class="detail-item">
+                            <div class="detail-value">November 25, 2025</div>
+                        </div>
+
+                        <div class="section-title" style="margin-top: 15px;">Time Slot</div>
+                        <div class="detail-item">
+                            <div class="detail-value">2:00 PM - 3:00 PM</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="section-title">Contact Information</div>
+                        <div class="detail-item">
+                            <div class="detail-label">Phone</div>
+                            <div class="detail-value">09171234567</div>
+                        </div>
+
+                        <div class="section-title" style="margin-top: 15px;">Address</div>
+                        <div class="detail-item">
+                            <div class="detail-value">123 Main St, Barangay East, Quezon City</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="purpose-section">
+                    <div class="purpose-title">Purpose</div>
+                    <div class="purpose-details">Business Permit</div>
+
+                    <div class="purpose-title" style="margin-top: 15px;">Personal Details</div>
+                    <div class="purpose-details">Female, Married</div>
+
+                    <div class="purpose-title" style="margin-top: 15px;">Email</div>
+                    <div class="purpose-details">maria.santos@email.com</div>
+                </div>
+
+                <div class="appointment-actions">
+                    <button class="action-btn complete-btn">Mark Complete</button>
+                    <button class="action-btn reschedule-btn">Reschedule</button>
+                    <button class="action-btn delete-btn">Delete</button>
+                </div>
+            </div>
+
+            <!-- Appointment Item 3 -->
+            <div class="appointment-item" data-status="completed" data-purpose="barangay-clearance">
+                <div class="appointment-header">
+                    <div>
+                        <div class="appointment-title">Juan Dela Cruz</div>
+                        <div class="appointment-ref">BCA20251122089</div>
+                    </div>
+                    <div class="appointment-status status-completed">Completed</div>
+                </div>
+
+                <div class="appointment-details">
+                    <div class="detail-section">
+                        <div class="section-title">Appointment Date</div>
+                        <div class="detail-item">
+                            <div class="detail-value">November 22, 2025</div>
+                        </div>
+
+                        <div class="section-title" style="margin-top: 15px;">Time Slot</div>
+                        <div class="detail-item">
+                            <div class="detail-value">10:00 AM - 11:00 AM</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="section-title">Contact Information</div>
+                        <div class="detail-item">
+                            <div class="detail-label">Phone</div>
+                            <div class="detail-value">09187654321</div>
+                        </div>
+
+                        <div class="section-title" style="margin-top: 15px;">Address</div>
+                        <div class="detail-item">
+                            <div class="detail-value">456 Oak St, Barangay North, Manila</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="purpose-section">
+                    <div class="purpose-title">Purpose</div>
+                    <div class="purpose-details">Barangay Clearance</div>
+
+                    <div class="purpose-title" style="margin-top: 15px;">Personal Details</div>
+                    <div class="purpose-details">Male, Single</div>
+
+                    <div class="purpose-title" style="margin-top: 15px;">Email</div>
+                    <div class="purpose-details">juan.delacruz@email.com</div>
+                </div>
+
+                <div class="appointment-actions">
+                    <button class="action-btn delete-btn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+            <button class="quick-btn" id="new-appointment">New Appointment</button>
+            <button class="quick-btn" id="download-docs">Download Documents</button>
+            <button class="quick-btn" id="contact-support">Contact Support</button>
+            <button class="quick-btn" id="bulk-delete">Bulk Delete Completed</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>Barangay Clearance Appointment System &copy; 2023</p>
+    </footer>
+</div>
+
+<!-- Status Update Modal -->
+<div class="modal" id="statusModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="statusModalTitle">Update Appointment Status</h3>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">New Status</label>
+                <select class="form-select" id="newStatus">
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Notes (Optional)</label>
+                <textarea class="form-textarea" id="statusNotes" placeholder="Add any notes about this status change..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelStatusUpdate">Cancel</button>
+            <button class="btn btn-primary" id="confirmStatusUpdate">Update Status</button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal" id="deleteModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Confirm Deletion</h3>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to delete this appointment? This action cannot be undone.</p>
+            <p><strong>Reference:</strong> <span id="deleteRefNumber"></span></p>
+            <div style="margin-top: 15px;">
+                <input type="checkbox" id="softDelete">
+                <label for="softDelete">Soft delete (archive instead of permanent removal)</label>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelDelete">Cancel</button>
+            <button class="btn btn-danger" id="confirmDelete">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script src="AdminManAppointment.js"></script>
+</body>
+</html>
